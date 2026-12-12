@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEMBakoMart - Laporan</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!--  Navbar  -->
+  <header class="navbar">
+    <div class="logo">
+      <div class="logo-mark">SM</div>
+      <div>SEMBako<span>Mart</span></div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="navMenu">
+      <a href="index.html">Dashboard</a>
+      <a href="produk.html">Produk</a>
+      <a href="transaksi.html">Transaksi</a>
+      <a href="laporan.html">Laporan</a>
+    </nav>
+  </header>
+
+  <!--  Konten Utama  -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Laporan Penjualan</h1>
+      <p>Riwayat transaksi dan ringkasan pendapatan toko.</p>
+    </div>
+
+    <!-- Notifikasi -->
+    <div id="pesanLaporan"></div>
+
+    <!--  Kartu ringkasan  -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Transaksi</div>
+        <div class="stat-value" id="ringTotalTransaksi">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Pendapatan</div>
+        <div class="stat-value" id="ringTotalPendapatan">Rp 0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Item Terjual</div>
+        <div class="stat-value" id="ringTotalItem">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Rata-rata / Transaksi</div>
+        <div class="stat-value" id="ringRataRata">Rp 0</div>
+      </div>
+    </section>
+
+    <!--  Filter & aksi  -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Riwayat Transaksi</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <div class="search-box">
+            <span>Cari:</span>
+            <input type="text" id="cariLaporan" placeholder="ID / tanggal..." />
+          </div>
+          <button class="btn btn-danger btn-sm" id="btnHapusSemua">Hapus Semua</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="tabelLaporan">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>ID Transaksi</th>
+              <th>Waktu</th>
+              <th>Detail Item</th>
+              <th>Total Bayar</th>
+              <th>Dibayar</th>
+              <th>Kembalian</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bodyTabelLaporan"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    &copy; 2026 SEMBakoMart - Tugas UAS Pemrograman Web 1, Universitas Pamulang Kampus Serang.
+  </footer>
+
+  <!-- jQuery untuk fitur highlight baris -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/laporan.js"></script>
+</body>
+</html>

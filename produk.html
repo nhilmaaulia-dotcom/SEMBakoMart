@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEMBakoMart - Produk</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!--  Navbar  -->
+  <header class="navbar">
+    <div class="logo">
+      <div class="logo-mark">SM</div>
+      <div>SEMBako<span>Mart</span></div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="navMenu">
+      <a href="index.html">Dashboard</a>
+      <a href="produk.html">Produk</a>
+      <a href="transaksi.html">Transaksi</a>
+      <a href="laporan.html">Laporan</a>
+    </nav>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Manajemen Produk</h1>
+      <p>Tambah, ubah, hapus, dan cari data produk sembako.</p>
+    </div>
+
+    <!-- Notifikasi -->
+    <div id="pesanProduk"></div>
+
+    <!-- Pencarian (jQuery)  -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Pencarian Produk</h2>
+        <div class="search-box">
+          <span>Cari:</span>
+          <input type="text" id="inputCari" placeholder="Nama / kategori..." />
+        </div>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--abu-teks);">
+        Fitur pencarian ini dibuat dengan <strong>jQuery</strong> dan langsung
+        memfilter tabel saat mengetik.
+      </p>
+    </section>
+
+    <!--  Tombol Aksi  -->
+    <div style="margin-bottom: 16px;">
+      <button class="btn btn-primary" id="btnTambahProduk">+ Tambah Produk</button>
+      <button class="btn btn-secondary" id="btnResetData">Reset Data Awal</button>
+    </div>
+
+    <!--  Tabel Produk  -->
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Daftar Produk</h2>
+      </div>
+      <div class="table-wrap">
+        <table id="tabelProduk">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga Beli</th>
+              <th>Harga Jual</th>
+              <th>Stok</th>
+              <th>Satuan</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="bodyTabelProduk"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!--  Modal Form Produk  -->
+  <div class="modal-overlay" id="modalProduk">
+    <div class="modal">
+      <h3 id="judulModal">Tambah Produk</h3>
+      <form id="formProduk">
+        <!-- ID disembunyikan saat tambah, diisi saat edit -->
+        <input type="hidden" id="produkId" />
+
+        <div class="form-group">
+          <label for="namaProduk">Nama Produk *</label>
+          <input type="text" id="namaProduk" placeholder="Contoh: Beras Premium 5kg" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="kategoriProduk">Kategori *</label>
+            <select id="kategoriProduk" required>
+              <option value="">-- Pilih --</option>
+              <option value="Beras">Beras</option>
+              <option value="Minyak">Minyak</option>
+              <option value="Gula">Gula</option>
+              <option value="Telur">Telur</option>
+              <option value="Tepung">Tepung</option>
+              <option value="Makanan Instan">Makanan Instan</option>
+              <option value="Bumbu">Bumbu</option>
+              <option value="Susu">Susu</option>
+              <option value="Minuman">Minuman</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="satuanProduk">Satuan *</label>
+            <input type="text" id="satuanProduk" placeholder="Contoh: pcs, kg, botol" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="hargaBeli">Harga Beli (Rp) *</label>
+            <input type="number" id="hargaBeli" min="0" placeholder="Contoh: 55000" required />
+          </div>
+          <div class="form-group">
+            <label for="hargaJual">Harga Jual (Rp) *</label>
+            <input type="number" id="hargaJual" min="0" placeholder="Contoh: 65000" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="stokProduk">Jumlah Stok *</label>
+          <input type="number" id="stokProduk" min="0" placeholder="Contoh: 40" required />
+        </div>
+
+        <div class="alert alert-error" id="validasiForm" style="display:none;"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" id="btnSimpanProduk">Simpan</button>
+          <button type="button" class="btn btn-secondary" id="btnTutupModal">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 SEMBakoMart - Tugas UAS Pemrograman Web 1, Universitas Pamulang Kampus Serang.
+  </footer>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/produk.js"></script>
+</body>
+</html>

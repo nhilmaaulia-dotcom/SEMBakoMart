@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEMBakoMart - Transaksi</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!--  Navbar  -->
+  <header class="navbar">
+    <div class="logo">
+      <div class="logo-mark">SM</div>
+      <div>SEMBako<span>Mart</span></div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="navMenu">
+      <a href="index.html">Dashboard</a>
+      <a href="produk.html">Produk</a>
+      <a href="transaksi.html">Transaksi</a>
+      <a href="laporan.html">Laporan</a>
+    </nav>
+  </header>
+
+  <!--  Konten Utama  -->
+  <main class="container">
+    <div class="page-header">
+      <h1>Transaksi Penjualan</h1>
+      <p>Pilih produk, masukkan ke keranjang, hitung total dan kembalian.</p>
+    </div>
+
+    <!-- Notifikasi -->
+    <div id="pesanTransaksi"></div>
+
+    <!-- Layout 2 kolom  -->
+    <div class="transaksi-layout">
+
+      <!-- Kolom kiri: daftar produk -->
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Pilih Produk</h2>
+          <div class="search-box">
+            <span>Cari:</span>
+            <input type="text" id="cariProdukTransaksi" placeholder="Nama produk..." />
+          </div>
+        </div>
+        <div class="produk-list" id="gridProduk"></div>
+      </section>
+
+      <!-- Kolom kanan: keranjang -->
+      <section class="panel keranjang-box">
+        <div class="panel-header">
+          <h2>Keranjang Belanja</h2>
+          <button class="btn btn-secondary btn-sm" id="btnKosongkan">Kosongkan</button>
+        </div>
+
+        <!-- Tabel keranjang -->
+        <div class="table-wrap">
+          <table id="tabelKeranjang">
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Harga</th>
+                <th>Jml</th>
+                <th>Subtotal</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="bodyKeranjang"></tbody>
+          </table>
+        </div>
+
+        <!-- Form pembayaran -->
+        <div class="form-group" style="margin-top: 16px;">
+          <label for="inputBayar">Uang Pembayaran (Rp)</label>
+          <input type="number" id="inputBayar" min="0" placeholder="Masukkan nominal uang" />
+        </div>
+
+        <!-- Total & kembalian -->
+        <div class="keranjang-total">
+          <div class="baris">
+            <span>Total Item</span>
+            <span id="totalItem">0</span>
+          </div>
+          <div class="baris">
+            <span>Total Belanja</span>
+            <span id="totalBelanja">Rp 0</span>
+          </div>
+          <div class="baris">
+            <span>Uang Dibayar</span>
+            <span id="uangDibayar">Rp 0</span>
+          </div>
+          <div class="baris total-akhir">
+            <span>Kembalian</span>
+            <span id="uangKembalian">Rp 0</span>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" id="btnProses" style="flex:1;">Proses Pembayaran</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Modal input jumlah beli -->
+  <div class="modal-overlay" id="modalJumlah">
+    <div class="modal">
+      <h3 id="judulModalJumlah">Masukkan Jumlah Beli</h3>
+      <div class="form-group">
+        <label id="labelProdukPilih"></label>
+        <input type="number" id="inputJumlahBeli" min="1" value="1" />
+      </div>
+      <div class="alert alert-error" id="validasiJumlah" style="display:none;"></div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="btnTambahKeKeranjang">Tambah</button>
+        <button class="btn btn-secondary" id="btnTutupModalJumlah">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    &copy; 2026 SEMBakoMart - Tugas UAS Pemrograman Web 1, Universitas Pamulang Kampus Serang.
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script src="js/transaksi.js"></script>
+</body>
+</html>
