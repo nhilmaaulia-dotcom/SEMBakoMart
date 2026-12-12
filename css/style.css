@@ -1,0 +1,586 @@
+/* 
+   SEMBakoMart - style.css
+   Tugas UAS Pemrograman Web 1
+   Universitas Pamulang Kampus Serang
+    */
+
+/* ---------- 1. Variabel Warna (Design System) ---------- */
+:root {
+  --hijau-tua: #14532d;
+  --hijau: #166534;
+  --emerald: #10b981;
+  --emerald-muda: #6ee7b7;
+  --putih: #ffffff;
+  --abu-bg: #f1f5f9;
+  --abu-soft: #e2e8f0;
+  --abu-teks: #64748b;
+  --gelap: #1e293b;
+  --merah: #dc2626;
+  --kuning: #f59e0b;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --radius: 10px;
+}
+
+/* ---------- 2. Reset Dasar ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--abu-bg);
+  color: var(--gelap);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ---------- 3. Navbar Atas ---------- */
+.navbar {
+  background-color: var(--hijau-tua);
+  color: var(--putih);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow);
+}
+
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.navbar .logo .logo-mark {
+  background-color: var(--emerald);
+  color: var(--putih);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+.navbar .logo span {
+  color: var(--emerald-muda);
+}
+
+.navbar nav {
+  display: flex;
+  gap: 4px;
+}
+
+.navbar nav a {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease;
+}
+
+.navbar nav a:hover {
+  background-color: var(--hijau);
+}
+
+.navbar nav a.active {
+  background-color: var(--emerald);
+  color: var(--putih);
+}
+
+/* Tombol menu untuk mobile */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background-color: var(--putih);
+  border-radius: 2px;
+}
+
+/* ---------- 4. Layout Konten ---------- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 1.6rem;
+  color: var(--hijau-tua);
+  margin-bottom: 4px;
+}
+
+.page-header p {
+  color: var(--abu-teks);
+  font-size: 0.95rem;
+}
+
+/* ---------- 5. Kartu Statistik Dashboard ---------- */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background-color: var(--putih);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--emerald);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stat-card .stat-icon {
+  font-size: 1.6rem;
+}
+
+.stat-card .stat-label {
+  color: var(--abu-teks);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--hijau-tua);
+}
+
+/* ---------- 6. Panel / Card ---------- */
+.panel {
+  background-color: var(--putih);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 24px;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--abu-soft);
+}
+
+.panel-header h2 {
+  font-size: 1.15rem;
+  color: var(--hijau-tua);
+}
+
+/* ---------- 7. Tombol ---------- */
+.btn {
+  display: inline-block;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.btn-primary {
+  background-color: var(--emerald);
+  color: var(--putih);
+}
+
+.btn-primary:hover {
+  background-color: var(--hijau);
+}
+
+.btn-secondary {
+  background-color: var(--abu-soft);
+  color: var(--gelap);
+}
+
+.btn-danger {
+  background-color: var(--merah);
+  color: var(--putih);
+}
+
+.btn-warning {
+  background-color: var(--kuning);
+  color: var(--putih);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+/* ---------- 8. Tabel ---------- */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+table thead {
+  background-color: var(--hijau-tua);
+  color: var(--putih);
+}
+
+table th,
+table td {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+table tbody tr {
+  border-bottom: 1px solid var(--abu-soft);
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f8fafc;
+}
+
+table tbody tr:hover {
+  background-color: var(--emerald-muda);
+  color: var(--hijau-tua);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.badge-aman {
+  background-color: var(--emerald-muda);
+  color: var(--hijau-tua);
+}
+
+.badge-menipis {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+.badge-habis {
+  background-color: #fee2e2;
+  color: var(--merah);
+}
+
+/* ---------- 9. Form ---------- */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--gelap);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--abu-soft);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--emerald);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* ---------- 10. Pencarian ---------- */
+.search-box {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background-color: var(--abu-bg);
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--abu-soft);
+}
+
+.search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  width: 200px;
+}
+
+/* ---------- 11. Layout Transaksi (2 kolom) ---------- */
+.transaksi-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Kartu produk untuk dipilih di transaksi */
+.produk-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.produk-item {
+  background-color: var(--putih);
+  border: 1px solid var(--abu-soft);
+  border-radius: var(--radius);
+  padding: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.produk-item:hover {
+  border-color: var(--emerald);
+  box-shadow: var(--shadow);
+}
+
+.produk-item .nama {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: var(--hijau-tua);
+  min-height: 40px;
+}
+
+.produk-item .harga {
+  color: var(--emerald);
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.produk-item .stok {
+  font-size: 0.8rem;
+  color: var(--abu-teks);
+  margin-top: 4px;
+}
+
+/* ---------- 12. Keranjang ---------- */
+.keranjang-box {
+  position: sticky;
+  top: 80px;
+}
+
+.keranjang-total {
+  background-color: var(--hijau-tua);
+  color: var(--putih);
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.keranjang-total .baris {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+}
+
+.keranjang-total .total-akhir {
+  font-size: 1.3rem;
+  font-weight: bold;
+  border-top: 1px solid var(--emerald);
+  margin-top: 8px;
+  padding-top: 8px;
+}
+
+/* ---------- 13. Modal ---------- */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal {
+  background-color: var(--putih);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 500px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal h3 {
+  color: var(--hijau-tua);
+  margin-bottom: 16px;
+  border-bottom: 2px solid var(--abu-soft);
+  padding-bottom: 8px;
+}
+
+/* ---------- 14. Notifikasi / Pesan ---------- */
+.alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.alert-sukses {
+  background-color: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid var(--emerald);
+}
+
+.alert-error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid var(--merah);
+}
+
+.alert-info {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border-left: 4px solid #2563eb;
+}
+
+/* ---------- 15. Empty State ---------- */
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: var(--abu-teks);
+}
+
+.empty-state .icon {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+/* ---------- 16. Footer ---------- */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--abu-teks);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--abu-soft);
+  margin-top: 30px;
+}
+
+/* ---------- 17. Responsif (Tablet & HP) ---------- */
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .transaksi-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .keranjang-box {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .navbar nav {
+    flex-direction: column;
+    width: 100%;
+    display: none;
+    margin-top: 12px;
+  }
+
+  .navbar nav.show {
+    display: flex;
+  }
+
+  .navbar nav a {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .search-box input {
+    width: 140px;
+  }
+
+  .container {
+    padding: 16px;
+  }
+}
